@@ -31,6 +31,8 @@ Status as of 2026-12-22: **local preparation complete; nothing submitted to App 
 ## A3. Xcode 27 / iOS 27 archive dry run (2026-12-22)
 - [x] Added `turningsky` unsigned dry-run workflow in `followdeck-ios` (`turning-sky-ios-dryrun.yml`); no signing secrets, no App Store Connect API calls, no build upload, no submission.
 - [x] First run `50973372489` caught an iOS export blocker: `project.godot` had `import_etc2_atc=true` instead of `import_etc2_astc=true`, so Godot refused iOS export ("ETC2/ASTC texture compression is required"). Corrected to `import_etc2_astc=true`.
+- [x] Second run `50975730958` **success** on runner label `xcode-27`: Xcode 27.3, iPhoneOS SDK 27.3, `** ARCHIVE SUCCEEDED **`; bundle `com.lixing.turningsky` 1.0 (1), MinimumOSVersion 16.0, arm64 Mach-O, `UIApplicationSceneManifest` present (`UIApplicationSupportsMultipleScenes=false`), `ios.pck` present; unsigned `.xcarchive` artifact uploaded (29,169,317 bytes, 14-day retention). No signing, upload or App Store Connect writes were performed.
+- [x] Linux CI on commit `8432f30` (runs `50974156022` / `50974157889`) **success**: 4149 rule checks, 3016 UI checks, 60 captures, 16 store frames, Pages validation.
 
 ## B. Not done by design (requires explicit go-ahead to submit)
 - [ ] Re-read `apple-appstore-release-ops` skill and references before any ASC operation.

@@ -13,8 +13,9 @@
 | Captures | 20 screens × 3 resolutions | 720×1280 / 1320×2868 / 2064×2752, 60 files |
 | Store art | 8 iPhone + 8 iPad frames with copy and astronomical footers | `PAGES OK` dimension checks |
 | Web | `index.html`, `privacy.html`, `support.html` with midnight/brass styling, local images, no scripts or external URLs | `PAGES OK`; live at `https://lm203688.github.io/turning-sky/` with all three pages and key images verified HTTP 200 |
-| Release config | `export_presets.cfg` (iOS 16+, team 98KA35Y747, bundle com.lixing.turningsky) | Godot loads preset; excludes docs/tests/shots from export |
-| CI | `.github/workflows/ci.yml`: boot, import, rules, playthrough, three captures, store frames, Pages check, artifact | GitHub Actions run `50957428587`: **success**, all steps green |
+| Release config | `export_presets.cfg` (iOS 16+, team 98KA35Y747, bundle com.lixing.turningsky) | Godot loads preset; excludes docs/tests/shots from export; `import_etc2_astc=true` fixed after dry run |
+| Archive dry run | Unsigned Xcode 27 / iOS 27 archive via `followdeck-ios` workflow `turning-sky-ios-dryrun.yml` | Run `50975730958`: **success** with Xcode 27.3 / SDK 27.3, arm64 app, UIScene manifest, no upload/ASC writes |
+| CI | `.github/workflows/ci.yml`: boot, import, rules, playthrough, three captures, store frames, Pages check, artifact | Latest GitHub Actions runs `50974156022` / `50974157889`: **success**, all steps green (4149 rule checks, 3016 UI checks) |
 | Documentation | `GDD.md`, `README.md`, `APP_STORE_METADATA.md`, this report, `docs/RELEASE_CHECKLIST.md` | Metadata limits checked: 15-char name, 23-char subtitle, 169-char promo, 88-char keywords, 2304-char description |
 | GitHub / Pages | Public repo `lm203688/turning-sky` (commit `9dca972`), Pages from `main` `/` | Pages built; home, privacy, support and key images HTTP 200 |
 | Windows backup | `iOS游戏备份\工程\TheTurningSky` + `压缩包\TheTurningSky.zip` | 206 files; SHA-256 `BD99B3F3D319…`; manifest and checksum JSON updated (31 zips) |
