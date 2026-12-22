@@ -1,0 +1,80 @@
+name: turning-sky-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install helpers
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq xvfb wget unzip python3-pip
+          python3 -m pip install --quiet pillow
+
+      - name: Download Godot 4.8 (Linux)
+        run: |
+          wget -q https://github.com/godotengine/godot/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip
+          unzip -q Godot_v4.8-stable_linux.x86_64.zip
+          chmod +x Godot_v4.8-stable_linux.x86_64
+
+      - name: Verify project config and main-scene boot
+        run: |
+          grep -q 'run/main_scene="res://scenes/TurningSky.tscn"' project.godot
+          test -f export_presets.cfg
+          timeout 25 ./Godot_v4.8-stable_linux.x86_64 --headless --path . --quit-after 3 || test $? -eq 124
+
+      - name: Import assets
+        run: ./Godot_v4.8-stable_linux.x86_64 --headless --path . --import
+
+      - name: Rules tests (matrices, hints, 36 dials, Daily, Weekly, save, reset)
+        run: timeout 90 ./Godot_v4.8-stable_linux.x86_64 --headless --path . --script tests/test_rules.gd
+
+      - name: Full UI playthrough (all 36 dials, Atlas, ending, Settings, Daily, Weekly)
+        run: |
+          timeout 260 xvfb-run -a -s "-screen 0 800x1400x24" \
+            ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 720x1280 \
+            --audio-driver Dummy --script tests/test_playthrough.gd
+
+      - name: Capture screenshots (720x1280, 1320x2868, 2064x2752)
+        run: |
+          mkdir -p shots shots_tall shots_wide
+          TURNING_SKY_SHOT_DIR="$PWD/shots" xvfb-run -a -s "-screen 0 800x1400x24" \
+            timeout 260 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 720x1280 \
+            --rendering-driver opengl3 --audio-driver Dummy \
+            --script scripts/capture_shots.gd
+          TURNING_SKY_SHOT_DIR="$PWD/shots_tall" xvfb-run -a -s "-screen 0 1400x3000x24" \
+            timeout 420 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 1320x2868 \
+            --rendering-driver opengl3 --audio-driver Dummy \
+            --script scripts/capture_shots.gd
+          TURNING_SKY_SHOT_DIR="$PWD/shots_wide" xvfb-run -a -s "-screen 0 2400x3200x24" \
+            timeout 540 ./Godot_v4.8-stable_linux.x86_64 --path . --resolution 2064x2752 \
+            --rendering-driver opengl3 --audio-driver Dummy \
+            --script scripts/capture_shots.gd
+          for d in shots shots_tall shots_wide; do
+            test "$(ls "$d"/*.png | wc -l)" -eq 20 || { echo "$d wrong count"; exit 1; }
+          done
+
+      - name: Compose App Store frames (8 iPhone + 8 iPad)
+        run: python3 tools/make_store_shots.py shots_tall shots_wide store
+
+      - name: Validate static Pages bundle
+        run: python3 tools/check_pages.py
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: turning-sky-shots
+          path: |
+            shots/*.png
+            shots_tall/*.png
+            shots_wide/*.png
+            store/*.png
+          if-no-files-found: error

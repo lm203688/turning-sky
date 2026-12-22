@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Support and FAQ for The Turning Sky: A Clockwork Ring Puzzle — how to play, coupled rings, ratchets, hints, constellations, lenses, Daily Evening Ephemeris, Weekly Grand Alignment, accessibility, save data and contact.">
+<title>Support · The Turning Sky</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+  :root{--sky:#050d1b;--panel:#0a1a2e;--cream:#f7efd9;--star:#f8ebcb;--brass:#d7a545;--brass-light:#f6d88c;--cyan:#75d7d7;--line:rgba(215,165,69,.32);--muted:#9fb1c4;--ink:#e8e1cf}
+  *{box-sizing:border-box} body{margin:0;background:var(--sky);color:var(--ink);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--brass-light);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:860px;margin:0 auto;padding:0 24px}
+  header{border-bottom:1px solid var(--line);background:rgba(5,13,27,.94);position:sticky;top:0;backdrop-filter:blur(10px)}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--cream);font-weight:800;letter-spacing:.06em;font-size:14px}
+  .brand img{width:38px;height:38px;border-radius:10px;border:2px solid var(--brass)}
+  nav{display:flex;gap:16px;font-size:13px;font-weight:700;flex-wrap:wrap} nav a{color:var(--star)}
+  main{padding:46px 0 62px} .kicker{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--brass-light);margin:0 0 10px}
+  h1{font-size:clamp(34px,6vw,54px);line-height:1;letter-spacing:-.03em;margin:0 0 10px;color:var(--star)}
+  .meta{color:var(--muted);font-size:14px;margin:0 0 28px}
+  h2{font-size:24px;margin:34px 0 10px;color:var(--star)} p,li{color:var(--ink)} li{margin:6px 0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-top:16px}
+  .card h3{font-size:18px;margin:0 0 6px;color:var(--star)} .card p{margin:0;color:var(--ink);font-size:14.5px}
+  details{background:var(--panel);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:14px 18px;margin-top:10px}
+  summary{cursor:pointer;font-weight:700;font-size:15.5px;color:var(--star)} details p{margin:10px 0 0;color:var(--ink);font-size:14.5px}
+  footer{background:#030912;color:var(--muted);padding:24px 0 40px;font-size:13.5px}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap} footer a{color:var(--cream)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon.png" alt="The Turning Sky icon"><span>THE TURNING SKY</span></a><nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a></nav></div></header>
+<main class="wrap">
+  <p class="kicker">Support</p>
+  <h1>How can we help?</h1>
+  <p class="meta">The Turning Sky: A Clockwork Ring Puzzle · iPhone &amp; iPad · English</p>
+
+  <h2>Quick start</h2>
+  <div class="card"><h3>1. Tap a brass ring</h3><p>Each dial is made of concentric brass rings. Tap any ring on the dial to select it. The selected ring gets a bright outline, and the Ring panel below the dial names it and explains how it moves.</p></div>
+  <div class="card"><h3>2. Turn with the two brass keys</h3><p>Press TURN LEFT to rotate the selected ring one stop counterclockwise, or TURN RIGHT to rotate it clockwise. A linked ring moves too: a small brass <strong>+</strong> badge means it turns the same way, and a <strong>−</strong> badge means it turns the opposite way.</p></div>
+  <div class="card"><h3>3. Bring each star to its notch</h3><p>Every ring carries one bright star marker, and every ring has a fixed golden notch on its outer edge. A dial is solved when all star markers sit in their notches at the same time. HINT works out a useful next turn from the current position; UNDO steps back; RESET asks for a second press before returning every ring to its opening position.</p></div>
+  <div class="card"><h3>4. Follow the story across six chapters</h3><p>Clearing a dial records its best star count and opens the next dial. Every third and sixth dial recovers a constellation for the Celestial Atlas. Clearing the sixth dial of a chapter recovers its lens and opens the next chapter. Align all 36 dials to reach the ending, <strong>THE SKY TURNS</strong>.</p></div>
+
+  <h2>Frequently asked questions</h2>
+  <details open><summary>Is the game timed? Can I get stuck?</summary><p>No. There is no timer, no lives and no fail screen. Every campaign, Daily and Weekly dial was generated from an invertible coupled-ring system, which guarantees a solution from every position, and a full replay test confirms each one can be aligned. Use HINT at any time if you want a nudge.</p></details>
+  <details><summary>How are stars calculated?</summary><p>Each dial has a par move count. Finish in par + 2 moves or fewer for three stars, par + 6 moves or fewer for two stars, otherwise one star. A move is one press of TURN LEFT or TURN RIGHT; HINT and UNDO do not add moves. Your best star count is kept if you replay.</p></details>
+  <details><summary>What do the + and − badges mean?</summary><p>They show how two rings are geared together. When you turn a ring, every linked ring also changes by one stop: a <strong>+</strong> link moves it the same direction, and a <strong>−</strong> link moves it the opposite direction. The Ring panel under the dial always lists the current ring's links in plain English.</p></details>
+  <details><summary>What is a one-way ratchet?</summary><p>A one-way ratchet ring can only rotate clockwise. When it is selected, TURN LEFT is disabled and the Ring panel says "ONE-WAY RATCHET" and "Turns clockwise only." HINT always respects ratchets when suggesting a turn.</p></details>
+  <details><summary>How many dials and chapters are there?</summary><p>The campaign has six chapters of six dials, 36 dials in total: First Light, The Glass Meridian, The Iron Orchard, The Ember Transit, The Deep Orrery and The Turning Sky. Early chapters use 3 or 4 rings with 12 stops; chapters four and five use 5 rings with 12 stops; the final chapter uses 6 rings with 8 stops.</p></details>
+  <details><summary>How do constellations and lenses work?</summary><p>Every third and sixth dial of each chapter recovers one of twelve constellations for the Celestial Atlas, each with its own drawn star map and short text. Clearing the sixth dial also recovers that chapter's orrery lens. Open the Celestial Atlas from the title screen or from the Journey screen to reread anything you have collected.</p></details>
+  <details><summary>What is Daily Evening Ephemeris?</summary><p>One fresh four-ring, eight-stop dial chosen from eight pools by your local date. Clearing it marks today in the Sky Ledger once per calendar day. A streak grows when consecutive days are marked; replaying the same day can improve your best stars but does not duplicate the mark. It is computed on device and needs no connection.</p></details>
+  <details><summary>What is Weekly Grand Alignment?</summary><p>An offline Monday-to-Sunday five-ring challenge with 12 stops, chosen from eight pools by your local week. The first clear in that week earns its collectible seal — eight seals in total. Replaying the same week keeps the best star count and does not duplicate the seal.</p></details>
+  <details><summary>What is the Sky Ledger?</summary><p>Open SKY LEDGER from the Journey screen to see your rank, dials aligned, stars earned, constellations, lenses, daily streak and weekly seals. Your rank rises from Lamp Reader through Brass Apprentice, Ring Turner, Gear Adept, Orrery Mechanic and Starwright to Keeper of the Turning Sky. COPY SUMMARY puts a short plain-text recap on your device clipboard.</p></details>
+  <details><summary>Does the game save my progress?</summary><p>Yes. Progress is saved automatically after every solved dial, card, lens, Daily or Weekly clear and preference change in the app's private sandboxed storage. There is no account and no cloud sync; deleting the app deletes the save.</p></details>
+  <details><summary>Can I replay a finished dial?</summary><p>Yes. Any dial you have already aligned stays tappable on its chapter screen so you can improve your star count. Replaying never lowers your best score and never duplicates a constellation, lens or ending.</p></details>
+  <details><summary>What accessibility options are included?</summary><p>Settings includes Larger Text (115%), High Contrast, Reduce Motion and Sound On/Off. Larger Text scales labels, buttons and the dial HUD; High Contrast switches to a black, white and yellow palette with bolder ring outlines; Reduce Motion stops background twinkle, ring glides and button pulses. Progress and display preferences are kept across launches.</p></details>
+  <details><summary>Does the game need an internet connection?</summary><p>No. The Turning Sky is fully offline. All art, sound effects and the quiet ambient pad are generated on device, and progress is stored locally. It requests no system permissions and contains no third-party SDKs.</p></details>
+  <details><summary>How do I reset my progress?</summary><p>Open SETTINGS from the title screen and tap RESET ALL PROGRESS twice to confirm. This clears all campaign dials and stars, constellations, lenses, Daily and Weekly records, weekly seals and ending status while keeping Larger Text, High Contrast, Reduce Motion and Sound as you set them.</p></details>
+
+  <h2>Privacy and data</h2>
+  <p>We collect no data. See the <a href="privacy.html">Privacy Policy</a> for details on the local save file, the clipboard button and the absence of analytics, ads and tracking.</p>
+
+  <h2>Contact support</h2>
+  <div class="card"><h3>Email us</h3><p>Found a bug or want to share feedback? Email <a href="mailto:lm203688@gmail.com">lm203688@gmail.com</a> and include your device model and iOS or iPadOS version if possible. We usually reply within a couple of days.</p></div>
+</main>
+<footer><div class="wrap"><span>© 2026 Lixing · The Turning Sky: A Clockwork Ring Puzzle</span><span><a href="index.html">Home</a> · <a href="privacy.html">Privacy</a></span></div></footer>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="The Turning Sky: A Clockwork Ring Puzzle — a calm concentric-ring logic puzzle for iPhone and iPad. Turn coupled brass rings, bring every star marker home, and restore the Halden Reach observatory across six chapters.">
+<title>The Turning Sky · A Clockwork Ring Puzzle</title>
+<link rel="icon" type="image/png" href="assets/icon.png">
+<style>
+  :root{--sky:#050d1b;--sky2:#0a1a2e;--panel:#0b1c33;--panel2:#102744;--cream:#f7efd9;--star:#f8ebcb;--brass:#d7a545;--brass-light:#f6d88c;--cyan:#75d7d7;--violet:#a894e8;--ember:#e06a42;--mint:#9be8c2;--muted:#9fb1c4;--line:rgba(215,165,69,.35);--ink:#e8e1cf}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--sky);color:var(--cream);font:16px/1.72 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--brass-light);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  .top{background:rgba(5,13,27,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:6;backdrop-filter:blur(10px)}
+  .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--cream);font-weight:800;letter-spacing:.08em;font-size:14px}
+  .brand img{width:44px;height:44px;border-radius:12px;display:block;border:2px solid var(--brass)}
+  .nav{display:flex;gap:18px;font-size:13.5px;font-weight:700;flex-wrap:wrap}
+  .nav a{color:var(--star)} .nav a:hover{color:var(--brass-light);text-decoration:none}
+  .hero{padding:66px 0 60px;background:
+    radial-gradient(circle at 84% 12%,rgba(215,165,69,.22),transparent 34%),
+    radial-gradient(circle at 8% 86%,rgba(117,215,215,.14),transparent 42%),
+    linear-gradient(180deg,#050d1b 0%,#0b1c33 100%)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:46px;align-items:center}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:.2em;color:var(--brass-light);text-transform:uppercase;margin:0 0 14px}
+  h1{font-size:clamp(48px,8.2vw,90px);line-height:.9;margin:0 0 18px;font-weight:800;letter-spacing:-.045em;color:var(--star)}
+  h1 .accent{display:block;color:var(--brass);font-size:.285em;letter-spacing:.14em;margin-top:16px}
+  .lede{font-size:22px;line-height:1.35;max-width:26em;margin:0 0 14px;font-weight:700;color:var(--cream)}
+  .body-copy{color:var(--ink);max-width:35em;margin:0 0 18px}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+  .pills li{font-size:13px;font-weight:700;background:rgba(11,28,51,.9);border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:var(--star)}
+  .status{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;background:rgba(11,28,51,.92);border:1px solid var(--line);border-left:5px solid var(--brass);border-radius:14px;padding:11px 15px;color:var(--cream)}
+  .hero-art{position:relative;padding:10px 0 0 10px}
+  .hero-art .phone{position:relative;max-width:360px;margin-left:auto;border-radius:38px;border:3px solid var(--brass);box-shadow:0 30px 68px rgba(0,0,0,.5),0 0 0 10px rgba(215,165,69,.12);overflow:hidden;background:#050d1b}
+  .hero-art .phone img{width:100%;height:auto;display:block}
+  .seal{position:absolute;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#11151e;box-shadow:0 8px 20px rgba(0,0,0,.4);border:3px solid var(--cream);text-align:center;line-height:1.12;background:var(--brass-light)}
+  .seal.s1{width:86px;height:86px;left:-6px;top:54px;transform:rotate(-9deg);font-size:10.5px}
+  .seal.s2{width:78px;height:78px;right:-16px;bottom:210px;transform:rotate(7deg);background:var(--cyan);font-size:10px}
+  section{padding:62px 0}
+  .alt{background:#071426;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  h2{font-size:clamp(31px,5vw,48px);line-height:1.05;letter-spacing:-.03em;margin:0 0 12px;font-weight:800;color:var(--star)}
+  h2 em{color:var(--brass);font-style:normal}
+  .sub{color:var(--muted);max-width:52em;margin:0 0 28px;font-size:17px}
+  .story-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:36px;align-items:start}
+  .story-copy p{color:var(--ink);margin:0 0 14px}
+  .quote{background:linear-gradient(160deg,#102744,#071426);color:var(--star);border-radius:20px;padding:24px 26px;font-size:19px;line-height:1.5;font-weight:700;box-shadow:0 18px 44px rgba(0,0,0,.35);border-left:7px solid var(--brass)}
+  .quote small{display:block;margin-top:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass-light);font-weight:800}
+  .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}
+  .step{background:linear-gradient(180deg,#0d223d,#091a30);border:1px solid var(--line);border-radius:22px;padding:22px 20px;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+  .step .n{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--brass);color:#15120a;font-weight:800;font-size:15px;margin-bottom:12px}
+  .step:nth-child(2) .n{background:var(--cyan);color:#062125} .step:nth-child(3) .n{background:var(--violet);color:#160e29}
+  .step h3{font-size:21px;line-height:1.2;margin:0 0 8px;color:var(--star)}
+  .step p{font-size:14.5px;line-height:1.6;color:var(--ink);margin:0 0 10px}
+  .step ul{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;line-height:1.55}
+  .gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .gallery figure{margin:0;background:#0b1c33;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.32)}
+  .gallery img{width:100%;height:auto;display:block}
+  .gallery figcaption{padding:10px 12px;font-size:12.5px;line-height:1.4;color:var(--muted);font-weight:700}
+  .features{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+  .feature{background:#0b1c33;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:20px 18px;border-top:5px solid var(--brass)}
+  .feature:nth-child(2){border-top-color:var(--cyan)} .feature:nth-child(3){border-top-color:var(--violet)} .feature:nth-child(4){border-top-color:var(--ember)} .feature:nth-child(5){border-top-color:var(--mint)} .feature:nth-child(6){border-top-color:var(--brass-light)} .feature:nth-child(7){border-top-color:var(--cyan)} .feature:nth-child(8){border-top-color:var(--violet)}
+  .feature h3{font-size:19px;line-height:1.25;margin:0 0 8px;color:var(--star)}
+  .feature p{font-size:14px;line-height:1.6;color:var(--muted);margin:0}
+  .chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+  .chapter{background:#0b1c33;border:1px solid rgba(255,255,255,.08);border-top:5px solid var(--brass);border-radius:18px;padding:17px}
+  .chapter:nth-child(2){border-top-color:var(--cyan)} .chapter:nth-child(3){border-top-color:#d18b52} .chapter:nth-child(4){border-top-color:var(--ember)} .chapter:nth-child(5){border-top-color:var(--violet)} .chapter:nth-child(6){border-top-color:var(--mint)}
+  .chapter .num{font-size:11px;font-weight:800;letter-spacing:.16em;color:var(--muted)}
+  .chapter h3{font-size:19px;line-height:1.2;margin:2px 0 6px;color:var(--star)}
+  .chapter p{font-size:13.5px;line-height:1.55;color:var(--muted);margin:0}
+  .table{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+  .person{background:#0b1c33;border:1px solid rgba(255,255,255,.08);border-left:5px solid var(--cyan);border-radius:16px;padding:16px 18px}
+  .person:nth-child(2){border-left-color:var(--brass)} .person:nth-child(3){border-left-color:var(--violet)}
+  .person h3{font-size:18px;line-height:1.2;margin:0 0 4px;color:var(--star)}
+  .person .role{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--brass-light);margin:0 0 6px}
+  .person p{font-size:13.5px;line-height:1.55;color:var(--muted);margin:0}
+  .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:24px}
+  .card{background:#0b1c33;border:1px solid var(--line);border-radius:20px;padding:22px}
+  .card h3{font-size:21px;line-height:1.25;margin:0 0 10px;color:var(--star)}
+  .card ul{margin:0;padding-left:18px;color:var(--ink);font-size:14.5px;line-height:1.65}
+  .card li{margin:5px 0}
+  .cta{display:inline-flex;align-items:center;gap:10px;background:var(--brass);color:#15120a;font-weight:800;border-radius:14px;padding:13px 18px;margin-top:14px}
+  .cta:hover{text-decoration:none;filter:brightness(1.07)}
+  footer{padding:38px 0 50px;border-top:1px solid var(--line);background:#030912;color:var(--muted)}
+  .foot-grid{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13.5px}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap} .foot-links a{color:var(--cream)}
+  @media(max-width:900px){.hero-grid,.story-grid,.two{grid-template-columns:1fr}.steps,.features,.chapters{grid-template-columns:1fr 1fr}.table{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:620px){.steps,.features,.chapters,.table{grid-template-columns:1fr}.hero-art .phone{max-width:310px;margin:0 auto}}
+</style>
+</head>
+<body id="top">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="The Turning Sky icon"><span>THE TURNING SKY</span></a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#how">How to play</a>
+      <a href="#gallery">Screens</a>
+      <a href="#chapters">Chapters</a>
+      <a href="#details">Details</a>
+      <a href="support.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">A clockwork ring-alignment puzzle · iPhone &amp; iPad</p>
+        <h1>THE TURNING SKY<span class="accent">A CLOCKWORK RING PUZZLE</span></h1>
+        <p class="lede">Turn the brass rings. Bring the stars home.</p>
+        <p class="body-copy">High on Halden Reach, the observatory's great orrery has stopped. Its concentric brass rings are linked by hidden gears: turn one, and its neighbours answer. Choose a ring, turn it one notch at a time, and bring every star marker back to its fixed golden notch.</p>
+        <ul class="pills">
+          <li>36 hand-built dials</li><li>6 observatory chapters</li><li>12 constellations</li><li>6 orrery lenses</li><li>Daily Evening Ephemeris</li><li>Weekly Grand Alignment</li><li>Explainable hints</li><li>No timer · No fail</li>
+        </ul>
+        <span class="status">Calm offline puzzle · Paid once · No ads · No IAP</span>
+      </div>
+      <div class="hero-art">
+        <div class="phone"><img src="store/iphone-01.png" alt="The Turning Sky App Store title frame"></div>
+        <div class="seal s1">36<br>DIALS</div>
+        <div class="seal s2">12<br>CONSTELLATIONS</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <p class="kicker">How to play</p>
+      <h2>EVERY RING TURNS. <em>EVERY STAR FINDS HOME.</em></h2>
+      <p class="sub">A gentle logic puzzle about linked gears and patient hands. The rules take a minute to learn, and every dial is guaranteed to have a solution.</p>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Tap a brass ring</h3><p>Each dial is a set of three to six concentric brass rings. Tap any ring to select it. The light outline and the Ring panel show which ring is active.</p><ul><li>Ring numbers are engraved on the left.</li><li>The fixed golden notch never moves.</li></ul></div>
+        <div class="step"><span class="n">2</span><h3>Turn left or right</h3><p>Use TURN LEFT or TURN RIGHT to advance the selected ring by one stop. Linked rings turn too: a + badge means the same way, a − badge the opposite way.</p><ul><li>One-way ratchets only turn clockwise.</li><li>UNDO steps back one move.</li><li>RESET returns to the opening position.</li></ul></div>
+        <div class="step"><span class="n">3</span><h3>Align every star</h3><p>Each ring carries one bright star marker. The dial is solved when every marker rests in its golden notch at the same time — and the gears click the story forward.</p><ul><li>Par + 2 moves for three stars.</li><li>Par + 6 moves for two stars.</li><li>HINT suggests a useful next turn.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="story">
+    <div class="wrap story-grid">
+      <div class="story-copy">
+        <p class="kicker">The story</p>
+        <h2>SIX CHAPTERS. ONE ORRERY. <em>ONE QUIET APPRENTICE.</em></h2>
+        <p>Elowen Marr climbs Halden Reach with Master Quill's brass key in her pocket. The observatory is cold and still, and the great orrery stands frozen beneath its dome. One small dial has been left within reach. She turns it, and somewhere below the floor a gear answers.</p>
+        <p>From <strong>First Light</strong> to <strong>The Glass Meridian</strong>, <strong>The Iron Orchard</strong>, <strong>The Ember Transit</strong>, <strong>The Deep Orrery</strong> and the final <strong>Turning Sky</strong>, each chapter wakes another set of rings and uncovers a little more of why Master Auberon Quill left — and what he was drawing for the fishing fleet below.</p>
+        <p>Every third and sixth dial recovers a constellation for the Celestial Atlas. Every sixth dial clears a chapter and recovers its lens. Finish all thirty-six dials to restore the orrery and reach the ending — <strong>THE SKY TURNS</strong>.</p>
+        <p>Then return for the <strong>Daily Evening Ephemeris</strong> (a fresh four-ring dial each local day) and the <strong>Weekly Grand Alignment</strong> (a five-ring challenge and one of eight collectible seals each week).</p>
+      </div>
+      <div class="quote">“The sky was never lost. It was folded.”<small>— Keeper Isolde Rook, note in the meridian frame</small></div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <p class="kicker">From the App Store gallery</p>
+      <h2>TURN THE RINGS. <em>WATCH THE SKY ANSWER.</em></h2>
+      <p class="sub">Midnight navy, warm brass and a six-chapter palette from first light to dawn green. No clutter, no timer, no fail screen.</p>
+      <div class="gallery">
+        <figure><img src="store/iphone-01.png" alt="The Turning Sky title screen"><figcaption>Turn the rings. Bring the stars home.</figcaption></figure>
+        <figure><img src="store/iphone-02.png" alt="Coupled rings with a hint highlighted"><figcaption>Coupled brass rings — with a hint that shows the turn.</figcaption></figure>
+        <figure><img src="store/iphone-03.png" alt="Dial aligned result with three stars"><figcaption>Every star at its notch. Each dial tells its story.</figcaption></figure>
+        <figure><img src="store/iphone-04.png" alt="Celestial Atlas constellations"><figcaption>Twelve constellations and six orrery lenses.</figcaption></figure>
+        <figure><img src="store/iphone-05.png" alt="Sky Ledger stats"><figcaption>Six chapters, Daily Ephemeris, Weekly seals — one Sky Ledger.</figcaption></figure>
+        <figure><img src="store/iphone-06.png" alt="Daily Alignment board"><figcaption>A fresh four-ring dial every day — and a streak to keep.</figcaption></figure>
+        <figure><img src="store/iphone-07.png" alt="Weekly Grand Alignment board"><figcaption>A five-ring Grand Alignment and eight collectible seals.</figcaption></figure>
+        <figure><img src="store/iphone-08.png" alt="The Turning Sky ending modal"><figcaption>Restore the old orrery. Watch the whole sky turn.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt" id="features">
+    <div class="wrap">
+      <p class="kicker">Made for quiet thinking</p>
+      <h2>NO TIMERS. NO ADS. <em>NO WORRIES.</em></h2>
+      <div class="features">
+        <div class="feature"><h3>36 hand-built dials</h3><p>Six observatory chapters of six dials each. Every dial's coupled-ring matrix has a unique solution — verified by an invertible determinant and a full replay test.</p></div>
+        <div class="feature"><h3>Real local logic</h3><p>HINT computes the remaining turn on your device from the live position, highlights the ring, and says how many stops and which direction. UNDO steps back; RESET asks twice.</p></div>
+        <div class="feature"><h3>Linked brass rings</h3><p>Plus badges mean rings turn together, minus badges mean they turn opposite. One-way ratchets only move clockwise, adding a gentle new constraint as chapters progress.</p></div>
+        <div class="feature"><h3>Celestial Atlas</h3><p>Twelve drawn constellations — from The Key to The Home Star — and six recovered orrery lenses, each with its own story and artwork.</p></div>
+        <div class="feature"><h3>Daily Evening Ephemeris</h3><p>A fresh four-ring, eight-stop dial chosen from eight pools by your local date. Clear it once a day to grow a streak; replay any time for a better star count.</p></div>
+        <div class="feature"><h3>Weekly Grand Alignment</h3><p>A five-ring challenge each Monday-to-Sunday week from eight pools. First clear earns that week's seal — eight seals to collect in all.</p></div>
+        <div class="feature"><h3>Sky Ledger &amp; ranks</h3><p>Track dials, stars, constellations, lenses, daily streaks and weekly seals. Climb from Lamp Reader to Keeper of the Turning Sky, then use COPY SUMMARY for a clean text recap.</p></div>
+        <div class="feature"><h3>Play your way</h3><p>Larger Text (115%), High Contrast, Reduce Motion and Sound On/Off. Every control is a large labelled button, with no gestures to guess.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="chapters">
+    <div class="wrap">
+      <p class="kicker">Six chapters of the Halden Reach orrery</p>
+      <h2>THE SKY CLIMBS <em>RING BY RING.</em></h2>
+      <div class="chapters">
+        <div class="chapter"><div class="num">CHAPTER I · 3 RINGS · 12 STOPS</div><h3>First Light</h3><p>The smallest dial wakes first, introducing coupled rings and the one-way ratchet.</p></div>
+        <div class="chapter"><div class="num">CHAPTER II · 4 RINGS · 12 STOPS</div><h3>The Glass Meridian</h3><p>Moonlight shows where the gears bite as four-ring dials trade their bearings.</p></div>
+        <div class="chapter"><div class="num">CHAPTER III · 4 RINGS · 12 STOPS</div><h3>The Iron Orchard</h3><p>Iron branches open in the dark, and ratchets click beneath your fingers.</p></div>
+        <div class="chapter"><div class="num">CHAPTER IV · 5 RINGS · 12 STOPS</div><h3>The Ember Transit</h3><p>A comet crosses the lower rings while five-ring dials link the beacon to the rail.</p></div>
+        <div class="chapter"><div class="num">CHAPTER V · 5 RINGS · 12 STOPS</div><h3>The Deep Orrery</h3><p>A hidden firmament turns beneath the floor, spelling a name in punched stars.</p></div>
+        <div class="chapter"><div class="num">CHAPTER VI · 6 RINGS · 8 STOPS</div><h3>The Turning Sky</h3><p>Six rings, eight stops, and a dome beginning to pale. The last dial belongs to whoever keeps turning.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="alt">
+    <div class="wrap">
+      <p class="kicker">A small observatory cast</p>
+      <h2>THREE PEOPLE WHO <em>KEPT THE SKY TURNING.</em></h2>
+      <div class="table">
+        <div class="person"><h3>Elowen Marr</h3><p class="role">Apprentice of Halden Reach</p><p>Climbs the observatory with a brass key and an open mind. Every dial she aligns brings the orrery — and Master Quill's letter — closer.</p></div>
+        <div class="person"><h3>Master Auberon Quill</h3><p class="role">Orrery Master</p><p>Left the great orrery unfinished to chart a safe road of stars for the fishing fleet. His careful voice follows you through every chapter.</p></div>
+        <div class="person"><h3>Keeper Isolde Rook</h3><p class="role">Keeper of the Observatory</p><p>Leaves the notes and letters tucked behind frames and transit plates. Quiet, exact, and never far from the meridian window.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="details">
+    <div class="wrap">
+      <p class="kicker">A complete observatory, priced once</p>
+      <h2>ONE PURCHASE. <em>THE WHOLE SKY.</em></h2>
+      <div class="two">
+        <div class="card"><h3>What is inside</h3>
+          <ul>
+            <li>36 campaign dials across six chapters — 3 to 6 concentric rings, 12 stops (8 in the final chapter)</li>
+            <li>Linked rings with same-direction (+) and opposite-direction (−) couplings, plus one-way ratchets</li>
+            <li>12 recoverable constellations and 6 chapter lenses in the Celestial Atlas</li>
+            <li>Daily Evening Ephemeris: 8 pools of four-ring, eight-stop dials tied to your local date</li>
+            <li>Weekly Grand Alignment: 8 pools of five-ring dials with 8 collectible seals</li>
+            <li>Sky Ledger with ranks, streaks, perfect clears and COPY SUMMARY</li>
+            <li>Explainable on-device HINT, UNDO and two-step RESET on every board</li>
+            <li>Six chapters of story, twelve constellation texts and a full ending — THE SKY TURNS</li>
+          </ul>
+        </div>
+        <div class="card"><h3>Respect for the player</h3>
+          <ul>
+            <li>One purchase. No ads, no in-app purchases, no subscriptions.</li>
+            <li>Plays fully offline; all art and audio are generated on device.</li>
+            <li>No account, no analytics, no tracking — Data Not Collected. COPY SUMMARY writes plain text to your device clipboard only.</li>
+            <li>English-only interface; iPhone and iPad portrait layouts.</li>
+            <li>High Contrast, Reduce Motion, Sound and Larger Text (115%).</li>
+            <li>Two-step Reset All Progress that keeps your display and sound preferences.</li>
+            <li>No third-party SDKs, no network permission and no system permission requests.</li>
+          </ul>
+        </div>
+      </div>
+      <a class="cta" href="support.html">Read the Support &amp; FAQ →</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot-grid">
+    <span>© 2026 Lixing · The Turning Sky: A Clockwork Ring Puzzle</span>
+    <span class="foot-links"><a href="#top">Top</a><a href="privacy.html">Privacy Policy</a><a href="support.html">Support</a></span>
+  </div>
+</footer>
+</body>
+</html>

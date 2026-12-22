@@ -1,0 +1,49 @@
+# The Turning Sky — Release Checklist
+
+Status as of 2026-12-22: **local preparation complete; nothing submitted to App Store Connect by instruction.**
+
+## A. Completed in this preparation phase
+- [x] Concept chosen to avoid Apple 4.3(b) template overlap: concentric coupled-ring alignment, midnight observatory theme.
+- [x] Complete Godot 4.8 project: title, Journey, six chapters, board HUD, Atlas, Ledger, Settings, How to Play, modals, ending.
+- [x] 36 campaign dials + 8 Daily pools + 8 Weekly pools generated only from invertible matrices (`gcd(det(A), N) = 1`).
+- [x] Rule unit suite: `RULES PASS: 3973 checks, 0 failures`.
+- [x] Real-button UI playthrough: `PLAYTHROUGH PASS: 3009 checks, 0 failures`.
+- [x] 1024×1024 RGB icon generated (`assets/icon.png`) and wired into `project.godot`.
+- [x] 20 deterministic captures each at 720×1280, 1320×2868 and 2064×2752.
+- [x] 8 iPhone + 8 iPad App Store frames composed in `store/`.
+- [x] Static Pages files `index.html`, `privacy.html`, `support.html` written (English, inline CSS, no scripts, local images).
+- [x] `tools/check_pages.py`: `PAGES OK: 3 pages, 16 store frames, 60 captures, local refs and anchors valid`.
+- [x] `export_presets.cfg` with team `98KA35Y747`, bundle `com.lixing.turningsky`, version 1.0 (1), min iOS 16.0, export_project_only=true, artifact directories excluded.
+- [x] `.github/workflows/ci.yml`: import, rules, playthrough, three capture sizes, store frames, Pages validation, artifact upload.
+- [x] `GDD.md`, `README.md`, `APP_STORE_METADATA.md`, `docs/MILESTONE_REPORT.md` written.
+- [x] All UI copy English only; no ads/IAP/subscription/account/network/permission; Data Not Collected.
+
+## B. Not done by design (requires explicit go-ahead to submit)
+- [ ] Create GitHub repository `lm203688/turning-sky`, push `main`, enable GitHub Pages, and verify `https://lm203688.github.io/turning-sky/`, `/privacy.html`, `/support.html` return 200 with images loading.
+- [ ] Run CI on GitHub and confirm the workflow is green.
+- [ ] Transfer the project package and a backup archive to the Windows working tree (e.g. `C:\Users\xing\Desktop\应用\游戏\`), verify unzip integrity. The post-approval backup rule (zip + extracted project + update `备份清单.md` / `备份校验.json`) applies when the game goes live.
+- [ ] Re-read `apple-appstore-release-ops` skill and references before any ASC operation.
+- [ ] Create ASC app record for bundle `com.lixing.turningsky`, SKU `TURNSKY001`, name `The Turning Sky`.
+- [ ] Enter metadata from `APP_STORE_METADATA.md`; double-check subtitle/keywords lengths; re-read description after PATCH.
+- [ ] App Privacy: Data Not Collected; Privacy Policy URL live.
+- [ ] Age rating questionnaire → 4+; confirm no social/health topics unexpectedly needed; answer truthfully.
+- [ ] Categories, price US$4.99, and availability in all territories **except mainland China** (use real checkbox clicks to deselect China in the web UI).
+- [ ] Upload 8 iPhone (1320×2868 → `APP_IPHONE_67`) and 8 iPad (2064×2752 → `APP_IPAD_PRO_3GEN_129`) frames.
+- [ ] Archive with Xcode 27 / iOS 27 SDK, team `98KA35Y747`, upload build 1, wait for VALID.
+- [ ] Fill App Store review detail (contact, no login required, offline note) and attach build.
+- [ ] Submit via the `reviewSubmissions` flow (not the old submit-for-review path); verify the version state becomes WAITING_FOR_REVIEW.
+- [ ] Monitor review read-only; handle any rejection from the actual rejected item text.
+- [ ] After approval and release: full backup to `C:\Users\xing\Desktop\应用\游戏\iOS游戏备份\` (zip + extracted project, excluding `.git`, `.godot`, build caches and all private keys/tokens) and update `备份清单.md` and `备份校验.json`.
+
+## C. Pre-submission sanity commands (run again before any go-ahead)
+```bash
+python3 tools/check_pages.py
+timeout 60 godot --headless --path . --script tests/test_rules.gd
+timeout 200 xvfb-run -a -s "-screen 0 800x1400x24" godot --path . --resolution 720x1280 --script tests/test_playthrough.gd
+```
+Expected: Pages OK; `RULES PASS: 3973 checks, 0 failures`; `PLAYTHROUGH PASS: 3009 checks, 0 failures`.
+
+## D. Security rules carried forward
+- Never print, log or embed passwords, API tokens, cookies, verification codes or private key contents.
+- JWT for ASC is signed in memory only and never written to disk or printed.
+- ASC work is read-only until an explicit submission instruction; no write occurs during preparation or monitoring.
