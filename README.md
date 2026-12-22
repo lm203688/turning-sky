@@ -59,10 +59,11 @@ Expected test output:
 `tools/gen_puzzles.py` is the deterministic source for the 36 dials, 8 Daily pools and 8 Weekly pools. Only matrices with `gcd(det(A), N) = 1` over `Z_N` are accepted, guaranteeing a unique solution and a working modular inverse for hints. Output is embedded into `scripts/data.gd`; `tools/puzzles_source.json` keeps the source parameters.
 
 ## Static site
-`index.html`, `privacy.html` and `support.html` are single-file pages with inline CSS, no JavaScript and no external requests. Images use repository-relative paths (`store/iphone-01.png` etc.). Intended to be served from GitHub Pages at `https://lm203688.github.io/turning-sky/` once the repository is created.
+`index.html`, `privacy.html` and `support.html` are single-file pages with inline CSS, no JavaScript and no external requests. Images use repository-relative paths (`store/iphone-01.png` etc.). Published via GitHub Pages at `https://lm203688.github.io/turning-sky/` from the public repository `https://github.com/lm203688/turning-sky`.
 
 ## Current release state
 - Complete Godot project with all screens, 36 campaign dials, Daily, Weekly, Atlas, Ledger, Settings, Help and endings.
 - Icon, 60 captures across three device sizes and 16 App Store frames generated and checked.
-- `export_presets.cfg` and CI workflow present; no build archive has been uploaded and no ASC API or web action has been taken for this title.
-- Next steps (only when the user asks to submit): create the GitHub repo and enable Pages; create the ASC app record; upload metadata, privacy answers, pricing and availability; archive with Xcode 27 / iOS 27 SDK; upload build; submit for review. See `docs/RELEASE_CHECKLIST.md`.
+- GitHub repository `lm203688/turning-sky` is public; Pages (`/`, `/privacy.html`, `/support.html`) and key images return HTTP 200; CI run `50957428587` passed every step (rules, playthrough, three capture sizes, store frames, Pages validation).
+- `export_presets.cfg` and CI workflow are committed; no build archive has been uploaded and no ASC API or web action has been taken for this title.
+- Next steps (only when the user asks to submit): create the ASC app record; upload metadata, privacy answers, pricing and availability; archive with Xcode 27 / iOS 27 SDK; upload build; submit for review. See `docs/RELEASE_CHECKLIST.md`.

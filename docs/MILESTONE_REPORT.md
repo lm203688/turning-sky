@@ -12,10 +12,12 @@
 | Icon | 1024×1024 RGB, no alpha, procedural brass orrery | `assets/icon.png`, `project.godot` icon binding |
 | Captures | 20 screens × 3 resolutions | 720×1280 / 1320×2868 / 2064×2752, 60 files |
 | Store art | 8 iPhone + 8 iPad frames with copy and astronomical footers | `PAGES OK` dimension checks |
-| Web | `index.html`, `privacy.html`, `support.html` with midnight/brass styling, local images, no scripts or external URLs | `PAGES OK: 3 pages, 16 store frames, 60 captures, local refs and anchors valid` |
+| Web | `index.html`, `privacy.html`, `support.html` with midnight/brass styling, local images, no scripts or external URLs | `PAGES OK`; live at `https://lm203688.github.io/turning-sky/` with all three pages and key images verified HTTP 200 |
 | Release config | `export_presets.cfg` (iOS 16+, team 98KA35Y747, bundle com.lixing.turningsky) | Godot loads preset; excludes docs/tests/shots from export |
-| CI | `.github/workflows/ci.yml`: boot, import, rules, playthrough, three captures, store frames, Pages check, artifact | Not yet run on GitHub (repo not created yet) |
+| CI | `.github/workflows/ci.yml`: boot, import, rules, playthrough, three captures, store frames, Pages check, artifact | GitHub Actions run `50957428587`: **success**, all steps green |
 | Documentation | `GDD.md`, `README.md`, `APP_STORE_METADATA.md`, this report, `docs/RELEASE_CHECKLIST.md` | Metadata limits checked: 15-char name, 23-char subtitle, 169-char promo, 88-char keywords, 2304-char description |
+| GitHub / Pages | Public repo `lm203688/turning-sky` (commit `9dca972`), Pages from `main` `/` | Pages built; home, privacy, support and key images HTTP 200 |
+| Windows backup | `iOS游戏备份\工程\TheTurningSky` + `压缩包\TheTurningSky.zip` | 206 files; SHA-256 `BD99B3F3D319…`; manifest and checksum JSON updated (31 zips) |
 
 ## Key design choices
 - **Unique puzzle geometry:** concentric rings coupled by `+`/`−` gears with one-way ratchets; midpoint state vector over `Z_N^R`, with solvability guaranteed by `gcd(det(A), N) = 1`. No overlap with the existing portfolio's grid, bridge, merge, sort, hidden-object, card, memory or camera games.
@@ -24,4 +26,4 @@
 - **Commercial posture:** US$4.99 paid, English only, offline, no ads/IAP/accounts, Data Not Collected, availability excluding mainland China once configured.
 
 ## Open items intentionally deferred
-GitHub repo/Pages creation and live URL check, CI run on GitHub, Windows backup copy, and every App Store Connect step (record creation, metadata, pricing/availability, build upload, review submission). These remain gated on a future explicit submission instruction; see `docs/RELEASE_CHECKLIST.md`.
+Every App Store Connect step (record creation, metadata, pricing/availability, build upload, review submission) remains gated on a future explicit submission instruction; see `docs/RELEASE_CHECKLIST.md`. No ASC record, build, or submission exists for this title.

@@ -10,8 +10,8 @@ All copy is English-only. No App Store Connect record exists for this title yet;
 | Bundle ID | com.lixing.turningsky |
 | SKU | TURNSKY001 |
 | Planned ASC name | The Turning Sky |
-| Planned GitHub repo | lm203688/turning-sky |
-| Planned Pages URL | https://lm203688.github.io/turning-sky/ |
+| GitHub repo | https://github.com/lm203688/turning-sky (public) |
+| Pages URL | https://lm203688.github.io/turning-sky/ (live, HTTP 200) |
 | Apple ID | (created only at submission time — not yet created) |
 | Price | US$4.99 paid app, no IAP |
 | Availability | All territories except mainland China (Hong Kong, Macau, Taiwan and rest of world included) |
@@ -66,7 +66,7 @@ Initial release. 36 hand-built dials, six chapters, 12 constellations, 6 orrery 
 - **Do you or third-party partners collect data from this app?** No.
 - **Data linked / not linked to the user:** None.
 - **Tracking:** No. No ATT prompt; no IDFA.
-- **Privacy Policy URL:** `https://lm203688.github.io/turning-sky/privacy.html` (after Pages is live).
+- **Privacy Policy URL:** `https://lm203688.github.io/turning-sky/privacy.html` (live, HTTP 200).
 - **Data safety notes:** All progress is stored locally on device as described in the policy. The Sky Ledger's COPY SUMMARY button writes plain text to the device clipboard and reads nothing.
 - **Third-party SDKs / partner integrations:** None.
 - **Ad network:** None.

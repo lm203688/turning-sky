@@ -16,12 +16,13 @@ Status as of 2026-12-22: **local preparation complete; nothing submitted to App 
 - [x] `export_presets.cfg` with team `98KA35Y747`, bundle `com.lixing.turningsky`, version 1.0 (1), min iOS 16.0, export_project_only=true, artifact directories excluded.
 - [x] `.github/workflows/ci.yml`: import, rules, playthrough, three capture sizes, store frames, Pages validation, artifact upload.
 - [x] `GDD.md`, `README.md`, `APP_STORE_METADATA.md`, `docs/MILESTONE_REPORT.md` written.
+- [x] GitHub public repository `lm203688/turning-sky` created; commit `9dca972` pushed to `main`.
+- [x] GitHub Pages enabled from `main` `/`; `https://lm203688.github.io/turning-sky/`, `/privacy.html`, `/support.html`, `/assets/icon.png`, `/store/iphone-01.png`, `/store/ipad-01.png` all verified HTTP 200.
+- [x] GitHub Actions CI run `50957428587` (`turning-sky-ci`) completed **success**: boot, import, 3973 rule checks, 3009 UI checks, 60 captures, 16 store frames, Pages validation, artifact upload.
+- [x] Windows local backup saved to `C:\Users\xing\Desktop\应用\游戏\iOS游戏备份\工程\TheTurningSky` and `压缩包\TheTurningSky.zip`; SHA-256 recorded in `备份清单.md` / `备份校验.json`.
 - [x] All UI copy English only; no ads/IAP/subscription/account/network/permission; Data Not Collected.
 
 ## B. Not done by design (requires explicit go-ahead to submit)
-- [ ] Create GitHub repository `lm203688/turning-sky`, push `main`, enable GitHub Pages, and verify `https://lm203688.github.io/turning-sky/`, `/privacy.html`, `/support.html` return 200 with images loading.
-- [ ] Run CI on GitHub and confirm the workflow is green.
-- [ ] Transfer the project package and a backup archive to the Windows working tree (e.g. `C:\Users\xing\Desktop\应用\游戏\`), verify unzip integrity. The post-approval backup rule (zip + extracted project + update `备份清单.md` / `备份校验.json`) applies when the game goes live.
 - [ ] Re-read `apple-appstore-release-ops` skill and references before any ASC operation.
 - [ ] Create ASC app record for bundle `com.lixing.turningsky`, SKU `TURNSKY001`, name `The Turning Sky`.
 - [ ] Enter metadata from `APP_STORE_METADATA.md`; double-check subtitle/keywords lengths; re-read description after PATCH.
