@@ -28,6 +28,10 @@ Status as of 2026-12-22: **local preparation complete; nothing submitted to App 
 - [x] First-dial tutorial text, d02 link tip, d04 ratchet tip, next-dial shortcut on result modals, and unified mode names (`Evening Ephemeris`, `Grand Alignment`) across game UI, How to Play and store copy.
 - [x] Re-ran both suites, all three capture tiers, store frames and `tools/check_pages.py` after the audit.
 
+## A3. Xcode 27 / iOS 27 archive dry run (2026-12-22)
+- [x] Added `turningsky` unsigned dry-run workflow in `followdeck-ios` (`turning-sky-ios-dryrun.yml`); no signing secrets, no App Store Connect API calls, no build upload, no submission.
+- [x] First run `50973372489` caught an iOS export blocker: `project.godot` had `import_etc2_atc=true` instead of `import_etc2_astc=true`, so Godot refused iOS export ("ETC2/ASTC texture compression is required"). Corrected to `import_etc2_astc=true`.
+
 ## B. Not done by design (requires explicit go-ahead to submit)
 - [ ] Re-read `apple-appstore-release-ops` skill and references before any ASC operation.
 - [ ] Create ASC app record for bundle `com.lixing.turningsky`, SKU `TURNSKY001`, name `The Turning Sky`.
