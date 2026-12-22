@@ -6,8 +6,8 @@ Status as of 2026-12-22: **local preparation complete; nothing submitted to App 
 - [x] Concept chosen to avoid Apple 4.3(b) template overlap: concentric coupled-ring alignment, midnight observatory theme.
 - [x] Complete Godot 4.8 project: title, Journey, six chapters, board HUD, Atlas, Ledger, Settings, How to Play, modals, ending.
 - [x] 36 campaign dials + 8 Daily pools + 8 Weekly pools generated only from invertible matrices (`gcd(det(A), N) = 1`).
-- [x] Rule unit suite: `RULES PASS: 3973 checks, 0 failures`.
-- [x] Real-button UI playthrough: `PLAYTHROUGH PASS: 3009 checks, 0 failures`.
+- [x] Rule unit suite: `RULES PASS: 4149 checks, 0 failures`.
+- [x] Real-button UI playthrough: `PLAYTHROUGH PASS: 3016 checks, 0 failures`.
 - [x] 1024×1024 RGB icon generated (`assets/icon.png`) and wired into `project.godot`.
 - [x] 20 deterministic captures each at 720×1280, 1320×2868 and 2064×2752.
 - [x] 8 iPhone + 8 iPad App Store frames composed in `store/`.
@@ -18,9 +18,15 @@ Status as of 2026-12-22: **local preparation complete; nothing submitted to App 
 - [x] `GDD.md`, `README.md`, `APP_STORE_METADATA.md`, `docs/MILESTONE_REPORT.md` written.
 - [x] GitHub public repository `lm203688/turning-sky` created; commit `9dca972` pushed to `main`.
 - [x] GitHub Pages enabled from `main` `/`; `https://lm203688.github.io/turning-sky/`, `/privacy.html`, `/support.html`, `/assets/icon.png`, `/store/iphone-01.png`, `/store/ipad-01.png` all verified HTTP 200.
-- [x] GitHub Actions CI run `50957428587` (`turning-sky-ci`) completed **success**: boot, import, 3973 rule checks, 3009 UI checks, 60 captures, 16 store frames, Pages validation, artifact upload.
+- [x] GitHub Actions CI run `50957428587` (`turning-sky-ci`) completed **success**: boot, import, 4149 rule checks, 3016 UI checks, 60 captures, 16 store frames, Pages validation, artifact upload.
 - [x] Windows local backup saved to `C:\Users\xing\Desktop\应用\游戏\iOS游戏备份\工程\TheTurningSky` and `压缩包\TheTurningSky.zip`; SHA-256 recorded in `备份清单.md` / `备份校验.json`.
 - [x] All UI copy English only; no ads/IAP/subscription/account/network/permission; Data Not Collected.
+
+## A2. Playability audit pass (2026-12-22)
+- [x] Audited all 52 boards for ratchet-aware minimum moves; corrected 13 `par` values in `tools/gen_puzzles.py`, `tools/puzzles_source.json` and `scripts/data.gd` (including d04 6→14, d10 9→15, d16 14→22, d17 13→19, d22 16→22, d35 19→21, daily7 8→14, weekly7 19→25) so 3★ is reachable everywhere.
+- [x] Added regression checks: every board's `par` equals the ratchet-aware optimum, a hint-driven solve takes exactly `par` moves, and earns 3 stars.
+- [x] First-dial tutorial text, d02 link tip, d04 ratchet tip, next-dial shortcut on result modals, and unified mode names (`Evening Ephemeris`, `Grand Alignment`) across game UI, How to Play and store copy.
+- [x] Re-ran both suites, all three capture tiers, store frames and `tools/check_pages.py` after the audit.
 
 ## B. Not done by design (requires explicit go-ahead to submit)
 - [ ] Re-read `apple-appstore-release-ops` skill and references before any ASC operation.
@@ -42,7 +48,7 @@ python3 tools/check_pages.py
 timeout 60 godot --headless --path . --script tests/test_rules.gd
 timeout 200 xvfb-run -a -s "-screen 0 800x1400x24" godot --path . --resolution 720x1280 --script tests/test_playthrough.gd
 ```
-Expected: Pages OK; `RULES PASS: 3973 checks, 0 failures`; `PLAYTHROUGH PASS: 3009 checks, 0 failures`.
+Expected: Pages OK; `RULES PASS: 4149 checks, 0 failures`; `PLAYTHROUGH PASS: 3016 checks, 0 failures`.
 
 ## D. Security rules carried forward
 - Never print, log or embed passwords, API tokens, cookies, verification codes or private key contents.

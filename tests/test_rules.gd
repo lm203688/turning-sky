@@ -103,7 +103,7 @@ func _test_content() -> void:
 	for pool in Data.WEEKLY_POOLS:
 		_check(int(pool["rings"]) == 5, "weekly 5 rings")
 		_check(int(pool["steps"]) == 12, "weekly 12 steps")
-		_check(int(pool["par"]) >= 16 and int(pool["par"]) <= 24, "weekly par range")
+		_check(int(pool["par"]) >= 12 and int(pool["par"]) <= 26, "weekly par range")
 
 
 func _mat_vec_mod(mat: Array, vec: Array, n: int) -> Array:
@@ -114,6 +114,24 @@ func _mat_vec_mod(mat: Array, vec: Array, n: int) -> Array:
 			total += int(mat[i][j]) * int(vec[j])
 		out.append(posmod(total, n))
 	return out
+
+
+func _optimal_moves(p: Dictionary) -> int:
+	var n := int(p["steps"])
+	var r := int(p["rings"])
+	var inv: Array = p["inv"]
+	var s: Array = p["initial"]
+	var rat: Array = p["ratchet"]
+	var total := 0
+	for j in range(r):
+		var cw := 0
+		for i in range(r):
+			cw += int(inv[j][i]) * (-int(s[i]))
+		cw = posmod(cw, n)
+		if cw == 0:
+			continue
+		total += cw if bool(rat[j]) else mini(cw, n - cw)
+	return total
 
 
 func _test_matrices() -> void:
@@ -150,6 +168,9 @@ func _test_matrices() -> void:
 			var prod := _mat_vec_mod(inv, col, n)
 			for i in range(r):
 				_check(int(prod[i]) == (1 if i == j else 0), "inv * A identity for %s col %d" % [str(p["id"]), j])
+		var opt := _optimal_moves(p)
+		_check(int(p["par"]) == opt, "par equals ratchet-aware optimum %s (%d vs %d)" % [str(p["id"]), int(p["par"]), opt])
+		_check(state.stars_for(opt, int(p["par"])) == 3, "three stars reachable on %s" % str(p["id"]))
 
 
 func _test_all_solutions() -> void:
@@ -173,6 +194,8 @@ func _test_all_solutions() -> void:
 		var turns := _solve_current()
 		total_turns += turns
 		_check(state.solved, "solved " + str(d["id"]))
+		_check(turns == int(d["par"]), "hint solve takes exactly par moves %s (%d vs %d)" % [str(d["id"]), turns, int(d["par"])])
+		_check(state.best_stars_for(str(d["id"])) == 3, "hint solve earns three stars %s" % str(d["id"]))
 		_check(state.is_solved(), "is_solved " + str(d["id"]))
 		_check(state.hint()["ring"] == -1, "no hint after solve " + str(d["id"]))
 		_check(state.rotate(0, 1).get("ok", true) == false, "no turns after solve " + str(d["id"]))
@@ -246,7 +269,7 @@ func _test_campaign_flow() -> void:
 	_check(not bool(r.get("ok", true)) and str(r.get("reason", "")) == "ratchet", "ratchet blocks counterclockwise")
 	_check(state.moves == moves_before, "ratchet rejected move does not count")
 	_check(bool(state.rotate(1, 1).get("ok", false)), "ratchet allows clockwise")
-	_check(state.coupling_text(1).contains("one-way ratchet"), "ratchet coupling text")
+	_check(state.coupling_text(1).contains("One-way ratchet"), "ratchet coupling text")
 	_check(state.coupling_text(0) != "", "coupling text present")
 	var h2: Dictionary = state.hint()
 	if int(h2["ring"]) >= 0 and bool(state.puzzle["ratchet"][int(h2["ring"])]):

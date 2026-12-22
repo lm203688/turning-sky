@@ -212,7 +212,7 @@ func _run() -> void:
 	await _frames(3)
 	await _shot("12_howto.png")
 
-	# 13 — Daily Alignment in progress
+	# 13 — Evening Ephemeris in progress
 	main._start_daily_from_ui()
 	await _frames(2)
 	_hint_steps(3)

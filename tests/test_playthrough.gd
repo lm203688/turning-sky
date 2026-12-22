@@ -118,6 +118,7 @@ func _run() -> void:
 	check(_button("TurnLeftButton") != null and _button("TurnRightButton") != null, "turn controls exist")
 	check(_button("UndoButton").disabled, "undo disabled at start")
 	check(_button("ResetButton").disabled, "reset disabled at start")
+	check(_label_contains("HintLabel", "Ring 1 is selected"), "first dial tutorial names the selected ring")
 	# A manual turn, undo and two-step reset before solving
 	_press("TurnRightButton")
 	await _frames(1)
@@ -142,9 +143,14 @@ func _run() -> void:
 	check(_find(main, "SolveStars") != null, "result modal has stars")
 	check(_label_contains("ModalBody", "The first ring gives way"), "dial 1 story shown")
 	check(_button("ContinueButton") != null, "continue button present")
-	_press("ContinueButton")
+	check(_button("NextDialButton") != null, "next dial shortcut offered")
+	_press("NextDialButton")
 	await _frames(2)
-	check(main._screen == "chapter" and main._chapter_idx == 0, "continue returns to chapter")
+	check(main._screen == "game" and main.state.puzzle_id == "d02", "next dial shortcut opens dial 2")
+	check(_label_contains("HintLabel", "linked"), "second dial teaches linked rings")
+	_press("GameBackButton")
+	await _frames(2)
+	check(main._screen == "chapter" and main._chapter_idx == 0, "back from dial 2 returns to chapter")
 	check(not _button("DialCard_d02").disabled, "dial 2 unlocked after dial 1")
 
 	# ── Remaining 35 dials through real dial cards and chapter buttons
@@ -172,12 +178,13 @@ func _run() -> void:
 				await _frames(2)
 			check(main._screen == "game", "game opens " + did)
 			if did == "d04":
+				check(_label_contains("HintLabel", "one-way ratchet"), "ratchet dial introduces the pawl")
 				# One-way ratchet ring is index 1
 				main._on_ring_tapped(1)
 				await _frames(1)
 				check(main.state.selected == 1, "tapping ring selects it")
 				check(_button("TurnLeftButton").disabled, "ratchet disables turn left")
-				check(_label_contains("CouplingLabel", "one-way ratchet"), "ratchet coupling explained")
+				check(_label_contains("CouplingLabel", "ne-way ratchet"), "ratchet coupling explained")
 				var moves0: int = main.state.moves
 				main._turn_selected(-1)
 				check(main.state.moves == moves0, "ratchet rejects counterclockwise")
@@ -292,7 +299,7 @@ func _run() -> void:
 	check(main._screen == "game" and main.state.mode == "daily", "daily opens")
 	check(_label_contains("SelectedLabel", "RING 1 OF 4"), "daily has 4 rings")
 	await _solve_current_ui()
-	check(_label_contains("ModalTitle", "EVENING ALIGNMENT"), "daily result modal")
+	check(_label_contains("ModalTitle", "EVENING EPHEMERIS"), "daily result modal")
 	check(_label_contains("ModalBody", "Today is marked"), "daily first play marked")
 	_press("ContinueButton")
 	await _frames(2)

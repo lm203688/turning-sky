@@ -86,7 +86,7 @@ Elowen Marr climbs Halden Reach with Master Auberon Quill's brass key. The obser
 | `scripts/capture_shots.gd` | Deterministic 20-screen capture driver (fixed date 2026-12-22, fixture save) |
 | `tools/make_store_shots.py` | 8 iPhone + 8 iPad App Store frames |
 | `tools/check_pages.py` | Validates pages, local refs, anchors, 16 store frames, 60 captures, icon and copy keywords |
-| `tests/test_rules.gd`, `tests/test_playthrough.gd` | 3973 rule checks and 3009 real-button UI checks |
+| `tests/test_rules.gd`, `tests/test_playthrough.gd` | 4149 rule checks and 3016 real-button UI checks |
 
 ## 9. Persistence
 Saved as JSON (`user://turning_sky_save.json`) after progress or settings changes. Contains best stars per dial, constellation/lens unlocks, ending flag, Daily dated marks and streaks, Weekly week marks and seals, display/sound settings, and schema version. Malformed or out-of-range saves are rejected safely. `reset_all_progress()` clears progress but retains preference toggles.

@@ -51,8 +51,8 @@ python3 tools/check_pages.py
 ```
 
 Expected test output:
-- `RULES PASS: 3973 checks, 0 failures`
-- `PLAYTHROUGH PASS: 3009 checks, 0 failures`
+- `RULES PASS: 4149 checks, 0 failures`
+- `PLAYTHROUGH PASS: 3016 checks, 0 failures`
 - `PAGES OK: 3 pages, 16 store frames, 60 captures, local refs and anchors valid`
 
 ## Puzzle generation

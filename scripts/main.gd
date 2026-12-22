@@ -470,9 +470,9 @@ func _show_title() -> void:
 	grid.add_theme_constant_override("v_separation", _gap(6))
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_child(grid)
-	var daily_btn := _add_button(grid, "DAILY ALIGNMENT", "secondary", "DailyButton", Callable(self, "_start_daily_from_ui"))
+	var daily_btn := _add_button(grid, "EVENING EPHEMERIS", "secondary", "DailyButton", Callable(self, "_start_daily_from_ui"))
 	daily_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var weekly_btn := _add_button(grid, "WEEKLY ALIGNMENT", "secondary", "WeeklyButton", Callable(self, "_start_weekly_from_ui"))
+	var weekly_btn := _add_button(grid, "GRAND ALIGNMENT", "secondary", "WeeklyButton", Callable(self, "_start_weekly_from_ui"))
 	weekly_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var atlas_btn := _add_button(grid, "CELESTIAL ATLAS", "secondary", "AtlasButton", Callable(self, "_show_atlas"))
 	atlas_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -703,9 +703,9 @@ func _start_weekly_from_ui() -> void:
 func _hud_kicker_text() -> String:
 	match state.mode:
 		"daily":
-			return "DAILY ALIGNMENT"
+			return "EVENING EPHEMERIS"
 		"weekly":
-			return "WEEKLY ALIGNMENT"
+			return "GRAND ALIGNMENT"
 		_:
 			var d: Dictionary = Data.dial_by_id(state.puzzle_id)
 			var ch: Dictionary = Data.CHAPTERS[int(d.get("chapter", 0))]
@@ -826,6 +826,22 @@ func _back_from_game() -> void:
 		_show_title()
 
 
+func _default_hint_text() -> String:
+	if state.puzzle.is_empty():
+		return DEFAULT_HINT
+	var idx := clampi(state.selected, 0, maxi(state.ring_count() - 1, 0))
+	if state.mode == "campaign":
+		if state.puzzle_id == "d01" and state.moves == 0:
+			return "Ring 1 is selected. Press TURN LEFT or TURN RIGHT once to move its star one stop toward the gold notch."
+		if state.puzzle_id == "d02" and state.moves == 0:
+			return "New: Ring 1 and Ring 3 are linked with a + badge. Turning one turns the other with it."
+		if state.puzzle_id == "d04" and state.moves == 0:
+			return "New: Ring 2 is a one-way ratchet. It only turns clockwise — TURN LEFT is disabled for it."
+		if state.puzzle_id == "d01" and state.moves >= 1:
+			return "Keep matching every star to its gold notch. Tap another ring to select it, or press HINT."
+	return "Turn Ring %d with the keys below. Linked rings answer the turn." % (idx + 1)
+
+
 func _update_hud() -> void:
 	if _moves_label != null:
 		_moves_label.text = "MOVES %d\nPAR %d" % [state.moves, state.par()]
@@ -862,10 +878,10 @@ func _update_hud() -> void:
 			_hint_label.text = "Every star is home. The dial is aligned."
 		elif not _hint_message.is_empty() and _hint_message != DEFAULT_HINT:
 			_hint_label.text = _hint_message
-		elif _hint_message == DEFAULT_HINT:
-			_hint_label.text = DEFAULT_HINT
+		elif _hint_message == DEFAULT_HINT or _hint_message.is_empty():
+			_hint_label.text = _default_hint_text()
 		else:
-			_hint_label.text = "Turn Ring %d with the keys below. Linked rings answer the turn." % (idx + 1)
+			_hint_label.text = DEFAULT_HINT
 
 
 func _on_ring_tapped(idx: int) -> void:
@@ -973,6 +989,17 @@ func _on_reset_board_pressed() -> void:
 
 # ── Solve / ending modals ──────────────────────────────────────────────────
 
+func _next_dial_in_chapter(id: String) -> String:
+	var d: Dictionary = Data.dial_by_id(id)
+	if d.is_empty() or int(d.get("slot", 0)) >= 5:
+		return ""
+	var next_id := "d%02d" % (int(str(id).substr(1)) + 1)
+	var nd: Dictionary = Data.dial_by_id(next_id)
+	if nd.is_empty() or int(nd.get("chapter", -1)) != int(d.get("chapter", -2)):
+		return ""
+	return next_id
+
+
 func _show_solve_modal(res: Dictionary) -> void:
 	var stars := int(res.get("stars", 0))
 	var rewards: Array = res.get("rewards", [])
@@ -1023,14 +1050,18 @@ func _show_solve_modal(res: Dictionary) -> void:
 			body_parts.append(str(state.puzzle.get("story", "The ring settles into its notch.")))
 			if body_parts.size() == 1 and not has_ending:
 				body_parts.append("Recorded in the Sky Ledger.")
+			var next_dial := _next_dial_in_chapter(str(state.puzzle_id))
 			if has_ending:
 				buttons.append({"text": "SEE THE DAWN", "name": "ContinueButton", "kind": "primary", "callback": Callable(self, "_show_ending_modal")})
+			elif not next_dial.is_empty():
+				buttons.append({"text": "NEXT DIAL  →", "name": "NextDialButton", "kind": "primary", "callback": Callable(self, "_start_campaign_dial").bind(next_dial)})
+				buttons.append({"text": "BACK TO CHAPTER", "name": "ContinueButton", "kind": "secondary", "callback": Callable(self, "_show_chapter").bind(_current_chapter())})
 			else:
-				buttons.append({"text": "CONTINUE", "name": "ContinueButton", "kind": "primary", "callback": Callable(self, "_show_chapter").bind(_current_chapter())})
+				buttons.append({"text": "BACK TO CHAPTER", "name": "ContinueButton", "kind": "primary", "callback": Callable(self, "_show_chapter").bind(_current_chapter())})
 			if (has_new_card or has_new_lens) and not has_ending:
 				buttons.append({"text": "OPEN CELESTIAL ATLAS", "name": "SolveAtlasButton", "kind": "secondary", "callback": Callable(self, "_show_atlas")})
 		"daily":
-			title_text = "EVENING ALIGNMENT"
+			title_text = "EVENING EPHEMERIS"
 			buttons.append({"text": "RETURN TO TITLE", "name": "ContinueButton", "kind": "primary", "callback": Callable(self, "_show_title")})
 			buttons.append({"text": "SKY LEDGER", "name": "SolveLedgerButton", "kind": "secondary", "callback": Callable(self, "_show_ledger")})
 		"weekly":
@@ -1322,7 +1353,7 @@ func _show_ledger() -> void:
 	streak_panel.add_child(sbox)
 	sbox.add_child(_make_label("DAILY STREAK", 8.5, "semibold", _light_muted(), HORIZONTAL_ALIGNMENT_LEFT))
 	sbox.add_child(_make_label("%d day(s) now  ·  best %d" % [state.daily_streak_current(), state.daily_streak_best()], 12.0, "bold", _light_text(), HORIZONTAL_ALIGNMENT_LEFT))
-	sbox.add_child(_make_label("WEEKLY GRAND ALIGNMENTS", 8.5, "semibold", _light_muted(), HORIZONTAL_ALIGNMENT_LEFT))
+	sbox.add_child(_make_label("GRAND ALIGNMENTS", 8.5, "semibold", _light_muted(), HORIZONTAL_ALIGNMENT_LEFT))
 	sbox.add_child(_make_label("%d weeks aligned  ·  %d seals" % [state.weekly_done.size(), state.weekly_seal_count()], 12.0, "bold", _light_text(), HORIZONTAL_ALIGNMENT_LEFT))
 
 	var sum_panel := _make_panel(Color(0.03, 0.055, 0.095, 0.72) if not _hc() else Color("#080808"), Color(1, 1, 1, 0.14), 11, 1, 12, 9)
@@ -1443,7 +1474,7 @@ func _show_how_to(return_screen: String = "title") -> void:
 		["TURNING A RING", "Tap a ring on the dial to select it, then press TURN LEFT (counterclockwise) or TURN RIGHT (clockwise). Each turn advances the selected ring by one stop."],
 		["READING THE BRASS", "Some rings are linked. A small brass badge marked + means the linked ring turns the same way; − means it turns the opposite way. A ring marked ONE-WAY RATCHET only turns clockwise — TURN LEFT is disabled for that ring."],
 		["KEEPING YOUR PLACE", "HINT works out a useful next turn from the current position and highlights that ring. UNDO steps back one move. RESET returns every ring to its opening position and must be pressed twice."],
-		["STARS & MODES", "Every dial has a par. Finish within par + 2 moves for three stars, or par + 6 for two stars. The Journey has six chapters of six dials. Daily Alignment gives one fresh four-ring dial each local day. Weekly Grand Alignment offers a five-ring challenge and one of eight seals each week."],
+		["STARS & MODES", "Every dial has a par. Finish within par + 2 moves for three stars, or par + 6 for two stars. The Journey has six chapters of six dials. Evening Ephemeris gives one fresh four-ring dial each local day. Grand Alignment offers a five-ring challenge and one of eight seals each week."],
 		["YOUR LEDGER", "All progress is saved offline on this device. The Celestial Atlas collects a constellation from every third and sixth dial of each chapter, and a lens when a chapter is completed. No timer, no lives, no fail state."],
 	]
 	for sec in sections:

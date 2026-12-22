@@ -285,15 +285,11 @@ func coupling_text(ring: int) -> String:
 		elif b == ring:
 			other = a
 		if other >= 0:
-			if w > 0:
-				parts.append("Ring %d turns with it" % (other + 1))
-			else:
-				parts.append("Ring %d turns opposite" % (other + 1))
+			parts.append("Ring %d (%s)" % [other + 1, "+" if w > 0 else "−"])
+	var out := "Linked: %s." % ", ".join(parts) if not parts.is_empty() else "This ring turns alone."
 	if bool(puzzle["ratchet"][ring]):
-		parts.append("one-way ratchet")
-	if parts.is_empty():
-		return "This ring turns alone."
-	return "; ".join(parts) + "."
+		out += " One-way ratchet."
+	return out
 
 
 # ── Completion & rewards ───────────────────────────────────────────────────

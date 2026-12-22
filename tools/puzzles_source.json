@@ -268,7 +268,7 @@
      11
     ]
    ],
-   "par": 6,
+   "par": 14,
    "chapter": 0,
    "slot": 3,
    "title": "The Worn Ratchet",
@@ -694,7 +694,7 @@
      0
     ]
    ],
-   "par": 9,
+   "par": 15,
    "chapter": 1,
    "slot": 3,
    "title": "A Single Tooth",
@@ -776,7 +776,7 @@
      11
     ]
    ],
-   "par": 14,
+   "par": 16,
    "chapter": 1,
    "slot": 4,
    "title": "The Meridian Line",
@@ -1186,7 +1186,7 @@
      11
     ]
    ],
-   "par": 14,
+   "par": 22,
    "chapter": 2,
    "slot": 3,
    "title": "The Rusted Pawl",
@@ -1268,7 +1268,7 @@
      11
     ]
    ],
-   "par": 13,
+   "par": 19,
    "chapter": 2,
    "slot": 4,
    "title": "The Iron Crown",
@@ -1740,7 +1740,7 @@
      1
     ]
    ],
-   "par": 16,
+   "par": 22,
    "chapter": 3,
    "slot": 3,
    "title": "One-Way Ember",
@@ -1842,7 +1842,7 @@
      1
     ]
    ],
-   "par": 19,
+   "par": 17,
    "chapter": 3,
    "slot": 4,
    "title": "The Transit Plate",
@@ -3188,7 +3188,7 @@
      5
     ]
    ],
-   "par": 19,
+   "par": 21,
    "chapter": 5,
    "slot": 4,
    "title": "The Turning",
@@ -3396,7 +3396,7 @@
      0
     ]
    ],
-   "par": 11,
+   "par": 13,
    "title": "Evening Ephemeris 1"
   },
   {
@@ -3852,7 +3852,7 @@
      0
     ]
    ],
-   "par": 8,
+   "par": 14,
    "title": "Evening Ephemeris 7"
   },
   {
@@ -4230,7 +4230,7 @@
      11
     ]
    ],
-   "par": 19,
+   "par": 13,
    "title": "Grand Alignment: Compass"
   },
   {
@@ -4422,7 +4422,7 @@
      1
     ]
    ],
-   "par": 24,
+   "par": 16,
    "title": "Grand Alignment: Ember Kite"
   },
   {
@@ -4620,7 +4620,7 @@
      1
     ]
    ],
-   "par": 19,
+   "par": 25,
    "title": "Grand Alignment: Turning Sky"
   },
   {

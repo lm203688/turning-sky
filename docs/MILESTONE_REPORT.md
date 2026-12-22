@@ -7,8 +7,8 @@
 | Area | Output | Verification |
 |---|---|---|
 | Project | Godot 4.8 project in `/home/user/Doubao/chats/38459585081558274/TheTurningSky` | Main scene boots; tests pass |
-| Rules | 36 dials, 8 Daily pools, 8 Weekly pools, 12 constellations, 6 lenses, 8 seals, 7 ranks | `RULES PASS: 3973 checks, 0 failures` |
-| UI | Title, Journey, Chapter, board HUD, Atlas, Ledger, How to Play, Settings, modals, ending; 36/36 dials solved through real button presses | `PLAYTHROUGH PASS: 3009 checks, 0 failures` |
+| Rules | 36 dials, 8 Daily pools, 8 Weekly pools, 12 constellations, 6 lenses, 8 seals, 7 ranks | `RULES PASS: 4149 checks, 0 failures` |
+| UI | Title, Journey, Chapter, board HUD, Atlas, Ledger, How to Play, Settings, modals, ending; 36/36 dials solved through real button presses | `PLAYTHROUGH PASS: 3016 checks, 0 failures` |
 | Icon | 1024×1024 RGB, no alpha, procedural brass orrery | `assets/icon.png`, `project.godot` icon binding |
 | Captures | 20 screens × 3 resolutions | 720×1280 / 1320×2868 / 2064×2752, 60 files |
 | Store art | 8 iPhone + 8 iPad frames with copy and astronomical footers | `PAGES OK` dimension checks |

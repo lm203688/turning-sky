@@ -264,7 +264,9 @@ def make_puzzle(rng, pid, rings, steps, edges, ratchets, par_min, par_max, want_
         for j in range(rings):
             if not ratchet[j] and x[j] != steps - x[j] and rng.random() < 0.5:
                 x[j] = steps - x[j]
-        cost = sum(x[j] if ratchet[j] else min(x[j], steps - x[j]) for j in range(rings))
+        # A ratchet ring can only turn clockwise, so a scramble of x[j] is undone
+        # with steps - x[j] clockwise turns, not x[j] turns back.
+        cost = sum((steps - x[j]) if ratchet[j] else min(x[j], steps - x[j]) for j in range(rings))
         if par_min <= cost <= par_max and all(v != 0 for v in x):
             sol = x
             par = cost
@@ -310,6 +312,10 @@ def verify_puzzle(p, title):
                 st[i] = (st[i] + A[i][j]) % N
     assert all(v == 0 for v in st), title
     assert all(p["initial"][j] in range(N) for j in range(p["rings"]))
+    # par must equal the true ratchet-aware minimum so three stars are reachable.
+    u = [(-v) % N for v in p["solution_check"]]
+    true_par = sum(u[j] if p["ratchet"][j] else min(u[j], N - u[j]) for j in range(p["rings"]))
+    assert p["par"] == true_par, "%s par %d != true %d" % (title, p["par"], true_par)
     assert sum(1 for q in p["ratchet"] if q) == sum(1 for q in p["ratchet"] if q)
 
 
