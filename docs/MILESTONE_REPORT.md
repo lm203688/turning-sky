@@ -18,7 +18,7 @@
 | CI | `.github/workflows/ci.yml`: boot, import, rules, playthrough, three captures, store frames, Pages check, artifact | Latest GitHub Actions runs `50974156022` / `50974157889`: **success**, all steps green (4149 rule checks, 3016 UI checks) |
 | Documentation | `GDD.md`, `README.md`, `APP_STORE_METADATA.md`, this report, `docs/RELEASE_CHECKLIST.md` | Metadata limits checked: 15-char name, 23-char subtitle, 169-char promo, 88-char keywords, 2304-char description |
 | GitHub / Pages | Public repo `lm203688/turning-sky` (commit `9dca972`), Pages from `main` `/` | Pages built; home, privacy, support and key images HTTP 200 |
-| Windows backup | `iOS游戏备份\工程\TheTurningSky` + `压缩包\TheTurningSky.zip` | 206 files; SHA-256 `BD99B3F3D319…`; manifest and checksum JSON updated (31 zips) |
+| Windows backup | `iOS游戏备份\工程\TheTurningSky` + `压缩包\TheTurningSky.zip` | 208 files; latest SHA-256 recorded in `备份清单.md` and `备份校验.json` (31 zips); git HEAD updated after audit |
 
 ## Key design choices
 - **Unique puzzle geometry:** concentric rings coupled by `+`/`−` gears with one-way ratchets; midpoint state vector over `Z_N^R`, with solvability guaranteed by `gcd(det(A), N) = 1`. No overlap with the existing portfolio's grid, bridge, merge, sort, hidden-object, card, memory or camera games.
